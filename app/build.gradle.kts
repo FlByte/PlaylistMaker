@@ -42,6 +42,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.viewpager2)
     implementation(libs.koin.android)
     implementation(libs.androidx.core.ktx)
     implementation(libs.glide)
