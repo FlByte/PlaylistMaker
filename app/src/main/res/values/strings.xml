@@ -25,4 +25,9 @@
     <string name="music_year">Год</string>
     <string name="music_genre">Жанр</string>
     <string name="music_country">Страна</string>
+    <string name="empty_library_error">Ваша медиатека пуста</string>
+    <string name="zero_playlists_error">Вы не создали\nни одного плейлиста</string>
+    <string name="new_playlist">Новый плейлист</string>
+    <string name="favourite">Избранные треки</string>
+    <string name="playlists">Плейлисты</string>
 </resources>

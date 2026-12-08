@@ -15,7 +15,7 @@ sealed interface SearchUiState {
     data object Loading: SearchUiState
     data object Empty: SearchUiState
     data object Error: SearchUiState
-    data object MaxQueryLenght: SearchUiState
+    data object MaxQueryLength: SearchUiState
 }
 
 private const val SEARCH_DEBOUNCE_DELAY = 2000L
@@ -42,7 +42,7 @@ class SearchViewModel(
             return
         }
         if (text.length > MAX_QUERY_LENGTH) {
-            state.postValue(SearchUiState.Empty)
+            state.postValue(SearchUiState.MaxQueryLength)
             return
         }
         mainThreadHandler.postDelayed(searchRunnable, SEARCH_DEBOUNCE_DELAY)
