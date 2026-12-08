@@ -13,7 +13,9 @@ class FavouriteFragment: Fragment() {
     companion object {
         fun newInstance() = FavouriteFragment().apply {  }
     }
-    private lateinit var binding: FavouriteFragmentBinding
+    private var _binding: FavouriteFragmentBinding? = null
+    private val binding get() = _binding!!
+
     private val favouriteViewModel: FavouriteViewModel by viewModel()
 
     override fun onCreateView(
@@ -21,7 +23,7 @@ class FavouriteFragment: Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        binding = FavouriteFragmentBinding.inflate(inflater, container, false)
+        _binding = FavouriteFragmentBinding.inflate(inflater, container, false)
         return binding.root
     }
 
@@ -29,6 +31,11 @@ class FavouriteFragment: Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         favouriteViewModel.observeState().observe(viewLifecycleOwner) { render(it) }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 
     private fun render(state: FavouriteUiState) {

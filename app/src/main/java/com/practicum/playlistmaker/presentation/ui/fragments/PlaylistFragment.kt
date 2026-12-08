@@ -12,7 +12,9 @@ class PlaylistFragment: Fragment() {
     companion object {
         fun newInstance() = PlaylistFragment().apply {  }
     }
-    private lateinit var binding: PlaylistFragmentBinding
+
+    private var _binding: PlaylistFragmentBinding? = null
+    private val binding get() = _binding!!
 
     private val playlistViewModel: PlaylistViewModel by viewModel()
 
@@ -21,7 +23,7 @@ class PlaylistFragment: Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        binding = PlaylistFragmentBinding.inflate(inflater, container, false)
+        _binding = PlaylistFragmentBinding.inflate(inflater, container, false)
         return binding.root
     }
 
@@ -29,6 +31,11 @@ class PlaylistFragment: Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         playlistViewModel.observeState().observe(viewLifecycleOwner) { render(it) }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 
     private fun render(state: PlaylistUiState) {
