@@ -7,7 +7,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    tools:context=".presentation.ui.library.LibraryActivity">
+    tools:context=".presentation.ui.library.LibraryActivity"
+    android:background="@color/settings_background">
 
     <LinearLayout
         android:id="@+id/linearLayout"
@@ -30,18 +31,12 @@
         android:layout_height="48dp"
         app:tabTextColor="@color/settings_title_text"
         app:tabIndicatorColor="@color/settings_title_text"
-        app:tabTextAppearance="@style/TabText"/>
+        app:tabTextAppearance="@style/TabText"
+        android:backgroundTint="@android:color/transparent"/>
 
     <androidx.viewpager2.widget.ViewPager2
         android:id="@+id/view_pager"
         android:layout_width="match_parent"
         android:layout_height="match_parent"/>
-
-    <TextView
-        android:id="@+id/textView"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:gravity="center"
-        android:text="@string/library_placeholder"/>
 
 </LinearLayout>
