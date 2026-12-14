@@ -21,4 +21,17 @@ class ThemeStorage(private val prefs: SharedPreferences) {
         val mode = configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
         return mode == Configuration.UI_MODE_NIGHT_YES
     }
+
+    fun applySavedTheme() {
+        val saved = if (prefs.contains(THEME_KEY)) {
+            prefs.getBoolean(THEME_KEY, false)
+        } else null
+        val mode = when(saved) {
+            null -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+            true -> AppCompatDelegate.MODE_NIGHT_YES
+            false -> AppCompatDelegate.MODE_NIGHT_NO
+        }
+
+        AppCompatDelegate.setDefaultNightMode(mode)
+    }
 }

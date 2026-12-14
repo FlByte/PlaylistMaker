@@ -110,7 +110,7 @@ class SearchActivity : AppCompatActivity() {
             is SearchUiState.Loading -> binding.progressBar.visibility = View.VISIBLE
             is SearchUiState.Error -> showMessage(getString(R.string.ethernet_error), true)
             is SearchUiState.Empty -> showMessage(getString(R.string.nothing_found), false)
-            is SearchUiState.MaxQueryLenght -> showMessage(getString(R.string.to_long_query), false)
+            is SearchUiState.MaxQueryLength -> showMessage(getString(R.string.to_long_query), false)
         }
     }
 
