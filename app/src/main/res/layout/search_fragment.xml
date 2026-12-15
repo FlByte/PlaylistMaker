@@ -6,20 +6,17 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/settings_background">
+    android:background="@color/background"
+    tools:context=".presentation.ui.search.SearchFragment">
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="@dimen/settings_button_height"
+        android:layout_height="@dimen/tab_name_container"
         android:orientation="horizontal">
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/back_button"
-            style="@style/BackButton" />
 
         <TextView
             android:text="@string/search_button"
-            style="@style/BackButtonTitle"/>
+            style="@style/TabNameTitle"/>
 
     </LinearLayout>
 
@@ -162,6 +159,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </LinearLayout>

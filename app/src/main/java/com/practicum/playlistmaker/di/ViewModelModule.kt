@@ -11,8 +11,8 @@ import org.koin.dsl.module
 
 val viewModelModule = module {
     viewModel { SearchViewModel(get(), get()) }
-    viewModel { PlayerViewModel(
-        get(), get(), get())}
+    viewModel { (trackId: Long) ->
+        PlayerViewModel(trackId, get(), get())}
     viewModel { SettingsViewModel(get()) }
     viewModel { FavouriteViewModel() }
     viewModel { PlaylistViewModel() }

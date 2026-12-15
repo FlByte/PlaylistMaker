@@ -42,6 +42,9 @@ android {
 }
 
 dependencies {
+    implementation(libs.navigation.fragment)
+    implementation(libs.navigation.ui)
+    implementation(libs.fragment)
     implementation(libs.viewpager2)
     implementation(libs.koin.android)
     implementation(libs.androidx.core.ktx)

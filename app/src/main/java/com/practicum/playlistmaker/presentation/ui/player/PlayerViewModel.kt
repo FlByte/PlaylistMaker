@@ -2,7 +2,6 @@ package com.practicum.playlistmaker.presentation.ui.player
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import com.practicum.playlistmaker.domain.api.SearchHistoryInteractor
 import com.practicum.playlistmaker.domain.model.Track
@@ -20,15 +19,12 @@ sealed interface PlayerUiState {
     ) : PlayerUiState
 }
 
-private const val TRACK_ID_KEY = "track_id"
-
 class PlayerViewModel(
-    savedStateHandle: SavedStateHandle,
+    trackId: Long,
     private val historyInteractor: SearchHistoryInteractor,
     private val playerInteractor: PlayerInteractor
 ): ViewModel() {
 
-    private val trackId: Long = savedStateHandle.get<Long>(TRACK_ID_KEY) ?: -1L
     private val track: Track? = if (trackId >= 0) historyInteractor.getTrackById(trackId) else null
 
     private val timeFormat = SimpleDateFormat("mm:ss", Locale.getDefault())
@@ -67,7 +63,7 @@ class PlayerViewModel(
     }
 
     override fun onCleared() {
-        playerInteractor.release()
+        releasePlayer()
         super.onCleared()
     }
 
@@ -87,5 +83,9 @@ class PlayerViewModel(
 
     fun pausePlayer() {
         if (isPlaying) playerInteractor.pause()
+    }
+
+    fun releasePlayer() {
+        playerInteractor.release()
     }
 }

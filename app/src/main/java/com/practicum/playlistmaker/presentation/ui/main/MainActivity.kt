@@ -1,23 +1,22 @@
 package com.practicum.playlistmaker.presentation.ui.main
 
-import android.content.Intent
 import android.os.Bundle
+import android.view.View
+
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.navigation.NavController
+import androidx.navigation.fragment.NavHostFragment
+import androidx.navigation.ui.setupWithNavController
+import com.practicum.playlistmaker.R
 import com.practicum.playlistmaker.databinding.ActivityMainBinding
-import com.practicum.playlistmaker.presentation.ui.library.LibraryActivity
-import com.practicum.playlistmaker.presentation.ui.search.SearchActivity
-import com.practicum.playlistmaker.presentation.ui.settings.SettingsActivity
-import com.practicum.playlistmaker.presentation.util.ClickDebouncer
-import org.koin.android.ext.android.inject
-import kotlin.getValue
 
 class MainActivity : AppCompatActivity() {
-
-    private val clickDebouncer: ClickDebouncer by inject()
     private lateinit var binding: ActivityMainBinding
+    private lateinit var navController: NavController
+    private lateinit var destinationListener: NavController.OnDestinationChangedListener
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,27 +30,23 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        binding.searchButton.setOnClickListener {
-            if (clickDebouncer.clickDebounce()) {
-                startActivity(Intent(this, SearchActivity::class.java))
+        val navHostFragment = supportFragmentManager.findFragmentById(R.id.root_fragment_container_view) as NavHostFragment
+        navController = navHostFragment.navController
+
+        binding.bottomNavigationView.setupWithNavController(navController)
+
+        destinationListener = NavController.OnDestinationChangedListener { _, destination, _ ->
+            binding.bottomNavigationView.visibility = when (destination.id) {
+                R.id.searchFragment, R.id.libraryFragment, R.id.settingsFragment -> View.VISIBLE
+                else -> View.GONE
             }
         }
 
-        binding.libraryButton.setOnClickListener {
-            if (clickDebouncer.clickDebounce()) {
-                startActivity(Intent(this, LibraryActivity::class.java))
-            }
-        }
-
-        binding.settingsButton.setOnClickListener {
-            if (clickDebouncer.clickDebounce()) {
-                startActivity(Intent(this, SettingsActivity::class.java))
-            }
-        }
+        navController.addOnDestinationChangedListener(destinationListener)
     }
 
     override fun onDestroy() {
+        navController.removeOnDestinationChangedListener(destinationListener)
         super.onDestroy()
-        clickDebouncer.clear()
     }
 }

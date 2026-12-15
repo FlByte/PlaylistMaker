@@ -7,21 +7,17 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    tools:context=".presentation.ui.library.LibraryActivity"
-    android:background="@color/settings_background">
+    tools:context=".presentation.ui.library.LibraryFragment"
+    android:background="@color/background">
 
     <LinearLayout
         android:id="@+id/linearLayout"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/settings_button_height"
+        android:layout_height="@dimen/tab_name_container"
         android:orientation="horizontal">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/back_button"
-            style="@style/BackButton"/>
-
         <TextView
-            style="@style/BackButtonTitle"
+            style="@style/TabNameTitle"
             android:text="@string/library_button"/>
     </LinearLayout>
 
