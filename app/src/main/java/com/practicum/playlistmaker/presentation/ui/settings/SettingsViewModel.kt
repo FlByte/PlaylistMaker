@@ -13,6 +13,6 @@ class SettingsViewModel(private val themeInteractor: ThemeInteractor): ViewModel
     fun setTheme(enabled: Boolean) {
         if (themeLiveData.value == enabled) return
         themeInteractor.setTheme(enabled)
-        themeLiveData.postValue(enabled)
+        themeLiveData.value = enabled
     }
 }

@@ -1,47 +1,66 @@
 package com.practicum.playlistmaker.presentation.ui.player
 
-import android.content.Context
-import android.content.Intent
 import android.os.Bundle
 import android.util.TypedValue
+import android.view.LayoutInflater
 import android.view.View
-import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import android.view.ViewGroup
+import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
 import com.practicum.playlistmaker.R
-import com.practicum.playlistmaker.databinding.ActivityPlayerBinding
+import com.practicum.playlistmaker.databinding.PlayerFragmentBinding
 import org.koin.androidx.viewmodel.ext.android.viewModel
+import org.koin.core.parameter.parametersOf
 
-class PlayerActivity : AppCompatActivity() {
 
-    private lateinit var binding: ActivityPlayerBinding
-    private val viewModel: PlayerViewModel by viewModel()
+class PlayerFragment: Fragment() {
+    companion object {
+        private const val ARGS_TRACK_KEY = "track_id"
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        binding = ActivityPlayerBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+        fun createArgs(trackId: Long): Bundle = Bundle().apply {
+            putLong(ARGS_TRACK_KEY, trackId)
         }
+    }
+    private var _binding: PlayerFragmentBinding? = null
+    private val binding get() = _binding!!
+    private val playerViewModel: PlayerViewModel by viewModel{
+        parametersOf(requireArguments().getLong(ARGS_TRACK_KEY))
+    }
 
-        binding.playerBackButton.setOnClickListener { finish() }
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = PlayerFragmentBinding.inflate(inflater, container, false)
+        return binding.root
+    }
 
-        binding.playerPlayButton.isEnabled = false
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        binding.playerBackButton.setOnClickListener {
+            findNavController().navigateUp()
+        }
 
         binding.playerPlayButton.setOnClickListener {
-            viewModel.onPlayButtonClicked()
+            playerViewModel.onPlayButtonClicked()
         }
-
-        viewModel.observePlayerState().observe(this) {
+        playerViewModel.observePlayerState().observe(viewLifecycleOwner) {
             render(it)
         }
+    }
+
+    override fun onDestroyView() {
+        _binding = null
+        super.onDestroyView()
+    }
+
+    override fun onPause() {
+        playerViewModel.pausePlayer()
+        super.onPause()
     }
 
     private fun render(state: PlayerUiState) {
@@ -59,7 +78,7 @@ class PlayerActivity : AppCompatActivity() {
             )
         }
 
-        Glide.with(this)
+        Glide.with(requireView())
             .load(track?.artworkUrl512)
             .placeholder(R.drawable.music_placeholder)
             .centerCrop()
@@ -94,17 +113,4 @@ class PlayerActivity : AppCompatActivity() {
         }
     }
 
-    override fun onPause() {
-        super.onPause()
-        viewModel.pausePlayer()
-    }
-
-    companion object {
-        private const val TRACK_KEY = "track_id"
-
-        fun newIntent(context: Context, trackId: Long): Intent =
-            Intent(context, PlayerActivity::class.java).apply {
-                putExtra(TRACK_KEY, trackId)
-            }
-    }
 }

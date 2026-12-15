@@ -16,16 +16,17 @@ sealed interface SearchUiState {
     data object Empty: SearchUiState
     data object Error: SearchUiState
     data object MaxQueryLength: SearchUiState
+    data object Idle: SearchUiState
 }
 
 private const val SEARCH_DEBOUNCE_DELAY = 2000L
 private const val MAX_QUERY_LENGTH = 200
-private val mainThreadHandler = Handler(Looper.getMainLooper())
 
 class SearchViewModel(
     private val searchTracksInteractor: SearchTracksInteractor,
     private val historyInteractor: SearchHistoryInteractor
 ): ViewModel() {
+    private val mainThreadHandler = Handler(Looper.getMainLooper())
     private val searchRunnable = Runnable { findTracks() }
     private val state = MutableLiveData<SearchUiState>()
     fun observeState(): LiveData<SearchUiState> = state
@@ -33,11 +34,16 @@ class SearchViewModel(
     private val query = MutableLiveData<String>()
     fun observeQuery(): LiveData<String> = query
 
+    fun onScreenStarted(){
+        cancelSearch()
+        state.postValue(SearchUiState.Idle)
+    }
+
     fun onQueryChanged(text: String) {
         query.postValue(text)
         cancelSearch()
 
-        if (text.isEmpty()) {
+        if (text.isEmpty() and (state.value != SearchUiState.Idle)) {
             showHistory()
             return
         }
@@ -88,11 +94,10 @@ class SearchViewModel(
         searchTracksInteractor.search(
             query.value!!,
             onSuccess = { tracks ->
-                if (tracks.isEmpty()) {
-                    state.postValue(SearchUiState.Empty)
-                } else {
-                    state.value = SearchUiState.Tracks(tracks)
-                }
+                state.postValue(
+                    if (tracks.isEmpty()) SearchUiState.Empty
+                    else SearchUiState.Tracks(tracks)
+                )
             },
             onError = {
                 state.postValue(SearchUiState.Error)

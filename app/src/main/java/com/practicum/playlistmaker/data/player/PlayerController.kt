@@ -66,12 +66,19 @@ class PlayerController(private val mediaPlayer: MediaPlayer) {
     fun release() {
         stopTicker()
         listener = null
+        mediaPlayer.reset()
         mediaPlayer.release()
         isPrepared = false
         isPlaying = false
     }
 
-    fun currentPosition(): Int = mediaPlayer.currentPosition
+    fun currentPosition(): Int {
+        return if (isPrepared) {
+                mediaPlayer.currentPosition
+            } else {
+                0
+            }
+    }
 
     private fun startTicker() {
         stopTicker()
